@@ -1,12 +1,12 @@
+import Image from "next/image";
 import { enlacesApp, whatsappUrl } from "@/data/site";
-import TelefonoMockup from "./TelefonoMockup";
 
 export default function Hero() {
   const hayApps = enlacesApp.playStore !== "" || enlacesApp.appStore !== "";
 
   return (
     <section id="inicio" className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] md:py-24">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-sm text-muted">
             <span className="size-2 rounded-full bg-brand-gold" aria-hidden="true" />
@@ -49,8 +49,11 @@ export default function Hero() {
           )}
         </div>
 
-        <div className="flex justify-center">
-          <TelefonoMockup />
+        <div className="relative mx-auto w-full max-w-[1000px]">
+          <div className="absolute -inset-10 rounded-full bg-brand-gold/25 blur-3xl" aria-hidden="true" />
+          <div className="relative aspect-[3/2] w-full overflow-hidden rounded-3xl">
+            <Image src="/image/header.png" alt="Maracaibo Tracker" fill priority className="object-contain" />
+          </div>
         </div>
       </div>
     </section>
