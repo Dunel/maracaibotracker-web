@@ -52,7 +52,7 @@ export default function Hero() {
         <div className="relative mx-auto w-full max-w-[1000px]">
           <div className="absolute -inset-10 rounded-full bg-brand-gold/25 blur-3xl" aria-hidden="true" />
           <div className="relative aspect-[3/2] w-full overflow-hidden rounded-3xl">
-            <Image src="/image/header.png" alt="Maracaibo Tracker" fill priority className="object-contain" />
+            <Image src="/image/header.png" alt="Mapa y dispositivo de rastreo GPS de Maracaibo Tracker" fill priority className="object-contain" />
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import DatosEstructurados from "@/components/DatosEstructurados";
 import Footer from "@/components/Footer";
 import Funciones from "@/components/Funciones";
 import Header from "@/components/Header";
@@ -10,6 +11,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
+      <DatosEstructurados />
       <Header />
       <main className="flex-1">
         <Hero />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { empresa } from "@/data/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,16 +14,41 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const titulo = "Maracaibo Tracker | Rastreo GPS en Maracaibo";
+const descripcion =
+  "Ubica carros, motos y personas en tiempo real con GPS. Planes de suscripción y dispositivos para empresas y particulares en Maracaibo, Venezuela.";
+const imagen = {
+  url: "/image/header.png",
+  alt: "Maracaibo Tracker, rastreo GPS en Maracaibo",
+};
+
 export const metadata: Metadata = {
-  title: "Maracaibo Tracker | Rastreo GPS en Maracaibo",
-  description:
-    "Ubica carros, motos y personas en tiempo real con GPS. Planes de suscripción y dispositivos para empresas y particulares en Maracaibo, Venezuela.",
+  metadataBase: new URL(empresa.url),
+  title: titulo,
+  description: descripcion,
+  applicationName: empresa.nombre,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Maracaibo Tracker | Rastreo GPS en Maracaibo",
+    title: titulo,
     description:
       "Rastreo GPS en tiempo real para carros, motos y personas. Planes desde $3 al mes.",
+    url: "/",
+    siteName: empresa.nombre,
     locale: "es_VE",
     type: "website",
+    images: [imagen],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: titulo,
+    description: descripcion,
+    images: [imagen.url],
   },
 };
 
