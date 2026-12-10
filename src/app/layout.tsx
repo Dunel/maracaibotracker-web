@@ -54,6 +54,10 @@ export const metadata: Metadata = {
 
 const scriptTema = `(function(){try{var t=localStorage.getItem('tema');var o=t==='oscuro'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(o)document.documentElement.classList.add('dark');}catch(e){}})();`;
 
+const scriptAnalitica = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -63,6 +67,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <Script id="tema" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: scriptTema }} />
+        <Script
+          id="gtm-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: scriptAnalitica }}
+        />
+        <Script
+          id="gtm"
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-W22H8SQW"
+        />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
