@@ -10,22 +10,23 @@ const enlaces = [
   { href: "#planes", label: "Planes" },
   { href: "#nosotros", label: "Quiénes somos" },
   { href: "#soporte", label: "Soporte" },
+  { href: "#preguntas", label: "Preguntas" },
 ];
 
-export default function Header() {
+export default function Header({ prefijo = "" }: { prefijo?: string }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <a href="#inicio" className="flex items-center gap-3">
+        <a href={`${prefijo}#inicio`} className="flex items-center gap-3">
           <Logo className="h-12 w-auto" priority />
           <span className="font-bold text-brand-navy dark:text-foreground">Maracaibo Tracker</span>
         </a>
 
         <nav aria-label="Principal" className="hidden items-center gap-7 md:flex">
           {enlaces.map((enlace) => (
-            <a key={enlace.href} href={enlace.href} className="text-sm font-medium text-muted transition hover:text-foreground">
+            <a key={enlace.href} href={`${prefijo}${enlace.href}`} className="text-sm font-medium text-muted transition hover:text-foreground">
               {enlace.label}
             </a>
           ))}
@@ -60,7 +61,7 @@ export default function Header() {
             {enlaces.map((enlace) => (
               <a
                 key={enlace.href}
-                href={enlace.href}
+                href={`${prefijo}${enlace.href}`}
                 onClick={() => setMenuAbierto(false)}
                 className="border-b border-border py-3 text-base font-medium last:border-b-0"
               >

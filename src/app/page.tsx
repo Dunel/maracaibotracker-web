@@ -4,6 +4,7 @@ import Funciones from "@/components/Funciones";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Planes from "@/components/Planes";
+import Preguntas from "@/components/Preguntas";
 import QuienesSomos from "@/components/QuienesSomos";
 import Soporte from "@/components/Soporte";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -19,6 +20,7 @@ export default function Home() {
         <Planes />
         <QuienesSomos />
         <Soporte />
+        <Preguntas />
       </main>
       <Footer />
       <WhatsAppButton />

@@ -3,6 +3,7 @@ export const empresa = {
   url: "https://www.maracaibotracker.com.ve",
   whatsapp: "584228016891",
   whatsappVisible: "+58 422-8016891",
+  correo: "maracaibotracker@gmail.com",
   ciudad: "Maracaibo, Venezuela",
 };
 

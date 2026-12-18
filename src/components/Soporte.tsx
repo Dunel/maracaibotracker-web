@@ -20,6 +20,13 @@ export default function Soporte() {
               Escribir por WhatsApp
             </a>
             <p className="text-sm text-white/70">{empresa.whatsappVisible}</p>
+            <a
+              href={`mailto:${empresa.correo}`}
+              className="inline-flex h-12 items-center justify-center rounded-full border border-white/30 px-6 font-semibold text-white transition hover:bg-white/10"
+            >
+              Escribir por correo
+            </a>
+            <p className="text-sm text-white/70">{empresa.correo}</p>
           </div>
         </div>
       </div>
